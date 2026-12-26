@@ -1,9 +1,11 @@
 package com.pragma.personas.jpa;
 
 import com.pragma.personas.jpa.entity.PersonData;
+import com.pragma.personas.model.exception.PersonAlreadyExistsException;
 import com.pragma.personas.model.person.Person;
 import com.pragma.personas.model.person.gateways.PersonRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -18,7 +20,21 @@ public class PersonRepositoryAdapter implements PersonRepository {
     public Person save(Person person) {
         PersonData data = new PersonData(person.getIdentificationNumber(), person.getName(), person.getEmail());
 
-        return toModel(repository.save(data));
+
+        try {
+            return toModel(repository.save(data));
+
+        } catch (DataIntegrityViolationException e) {
+
+            if (repository.existsById(person.getIdentificationNumber())) {
+
+                throw new PersonAlreadyExistsException("Ya existe una persona con esa identificación");
+            }
+
+            throw e;
+
+        }
+
     }
 
     @Override

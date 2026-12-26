@@ -9,6 +9,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.data.domain.Persistable;
 
 @Entity
 @Table(name = "persons")
@@ -16,7 +17,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class PersonData {
+public class PersonData implements Persistable<String> {
 
     @Id
     @Column(name = "identification_number", length = 15)
@@ -27,4 +28,15 @@ public class PersonData {
 
     @Column(nullable = false)
     private String email;
+
+    @Override
+    public String getId() {
+        return identificationNumber;
+    }
+
+    //isNew() le dice a spring que haga INSERT nunca UPDATE
+    @Override
+    public boolean isNew() {
+        return true;
+    }
 }
