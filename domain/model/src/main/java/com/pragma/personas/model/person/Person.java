@@ -26,7 +26,7 @@ public class Person {
             throw new InvalidPersonException("El nombre es obligatorio");
         }
 
-        if (email == null || !email.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
+        if (email == null || !email.matches("[^@\\s]+@[^@\\s.]+\\.[^@\\s]+")) {
             throw new InvalidPersonException("El email no es válido");
         }
     }

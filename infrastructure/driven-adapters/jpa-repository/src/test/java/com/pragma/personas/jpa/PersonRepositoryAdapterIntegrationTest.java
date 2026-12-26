@@ -59,7 +59,7 @@ class PersonRepositoryAdapterIntegrationTest {
                     try {
                         adapter.save(person);
                         return true;
-                    } catch (PersonAlreadyExistsException ex) {
+                    } catch (PersonAlreadyExistsException _) {
                         return false;
                     }
                 }));

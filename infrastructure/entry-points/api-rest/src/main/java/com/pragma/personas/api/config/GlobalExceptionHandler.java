@@ -13,24 +13,26 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    private static final String MESSAGE_KEY = "message";
+
     @ExceptionHandler(InvalidPersonException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Map<String, String> handleInvalid(InvalidPersonException ex) {
-        return Map.of("message", ex.getMessage());
+        return Map.of(MESSAGE_KEY, ex.getMessage());
     }
 
 
     @ExceptionHandler(PersonAlreadyExistsException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public Map<String, String> handleAlreadyExists(PersonAlreadyExistsException ex) {
-        return Map.of("message", ex.getMessage());
+        return Map.of(MESSAGE_KEY, ex.getMessage());
     }
 
 
     @ExceptionHandler(PersonNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public Map<String, String> handleNotFound(PersonNotFoundException ex) {
-        return Map.of("message", ex.getMessage());
+        return Map.of(MESSAGE_KEY, ex.getMessage());
     }
 
 }

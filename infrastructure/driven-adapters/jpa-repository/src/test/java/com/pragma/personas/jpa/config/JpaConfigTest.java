@@ -4,7 +4,6 @@ import org.springframework.core.env.Environment;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 
@@ -12,6 +11,7 @@ import javax.sql.DataSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 class JpaConfigTest {
@@ -39,7 +39,7 @@ class JpaConfigTest {
 
     @Test
     void dbSecretTest() {
-        Environment env = Mockito.mock(Environment.class);
+        Environment env = mock(Environment.class);
 
         when(env.getProperty("spring.datasource.url")).thenReturn("jdbc:h2:mem:test;DB_CLOSE_DELAY=-1");
         when(env.getProperty("spring.datasource.username")).thenReturn("sa");
