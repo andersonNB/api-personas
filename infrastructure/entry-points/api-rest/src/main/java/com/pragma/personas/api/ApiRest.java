@@ -26,7 +26,9 @@ public class ApiRest {
     @GetMapping("/consultarpersona/{identificationNumber}")
     public PersonResponse getPerson(@PathVariable("identificationNumber") String identificationNumber) {
 
-        return PersonResponse.from(getPersonUseCase.execute(identificationNumber));
+        return PersonResponse.from(getPersonUseCase.execute(identificationNumber))
+
+                ;
 
     }
 
